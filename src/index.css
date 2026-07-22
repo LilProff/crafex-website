@@ -89,7 +89,7 @@
     user-select: none;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .huge-word {
       font-size: clamp(5.5rem, 37vw, 14rem);
       letter-spacing: -0.025em;
@@ -188,10 +188,10 @@
     will-change: transform;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 767px) {
     .archive-grid {
       width: 92vw;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
     }
   }
@@ -583,5 +583,61 @@
 
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* ─── Mobile Responsive Overrides ─── */
+@media (max-width: 767px) {
+  .poster-section {
+    min-height: 100dvh !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .sweep-word {
+    font-size: clamp(4rem, 18vw, 6.8rem) !important;
+    white-space: normal !important;
+    word-break: break-all;
+  }
+
+  .manifesto-word {
+    font-size: clamp(1.6rem, 6vw, 2.4rem) !important;
+  }
+
+  .manifesto-sentence {
+    gap: 0.1em 0.15em !important;
+    max-width: 96vw !important;
+  }
+
+  .service-row {
+    grid-template-columns: 10% 1fr !important;
+    gap: 0.5rem !important;
+    padding: 1.5rem 0 !important;
+  }
+
+  .service-row span:last-child,
+  .service-row p {
+    grid-column: 2 !important;
+  }
+
+  .op-card {
+    min-height: 120px !important;
+  }
+
+  .builder-shell {
+    width: 90vw !important;
+    min-height: auto !important;
+  }
+
+  .fixed-cta {
+    bottom: 0.75rem !important;
+    right: 0.75rem !important;
+    font-size: 0.75rem !important;
+    gap: 0.75rem !important;
+    padding: 0.35rem 0.35rem 0.35rem 1rem !important;
+  }
+
+  .stat-panel {
+    padding: 1rem !important;
   }
 }
