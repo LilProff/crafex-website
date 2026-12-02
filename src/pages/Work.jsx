@@ -1,0 +1,104 @@
+import PageHead from '../components/PageHead.jsx'
+import Picture from '../components/Picture.jsx'
+import CtaBand from '../components/CtaBand.jsx'
+import { clients, events, publishedReviews } from '../content/work.js'
+import { useTitle } from '../lib/motion.js'
+
+function ClientText({ client }) {
+  const meta = [client.kind, client.when].filter(Boolean).join(', ')
+  return (
+    <div>
+      <h2 className="display t-lg">{client.name}</h2>
+      {meta && <p className="mt-3 font-semibold">{meta}</p>}
+      <p className={`mt-2 max-w-[30rem] ${client.note ? '' : 'mute'}`}>{client.note || 'Write-up to come.'}</p>
+    </div>
+  )
+}
+
+export default function Work() {
+  useTitle('Work | Craféx Creative')
+  const [first, second, third] = clients
+  const quotes = publishedReviews()
+
+  return (
+    <>
+      <PageHead
+        title="Work"
+        lead="The brands we have worked with since 2023, and the classes we have taught."
+        tone="purple"
+      />
+
+      <section className="pb-[clamp(4.5rem,10vw,9rem)]" aria-label="Clients">
+        <div className="wrap">
+          <article id={first.slug} className="grid items-end gap-x-8 gap-y-6 md:grid-cols-12">
+            <Picture name={first.image} ratio="16 / 10" eager className="md:col-span-8" />
+            <div className="md:col-span-4">
+              <ClientText client={first} />
+            </div>
+          </article>
+
+          <div className="mt-[clamp(3.5rem,8vw,7rem)] grid gap-x-8 gap-y-14 md:grid-cols-12">
+            <article id={third.slug} className="md:col-span-5">
+              <Picture name={third.image} ratio="4 / 5" />
+              <div className="mt-6">
+                <ClientText client={third} />
+              </div>
+            </article>
+            <article id={second.slug} className="md:col-span-6 md:col-start-7 md:mt-[clamp(4rem,10vw,9rem)]">
+              <Picture name={second.image} ratio="3 / 2" />
+              <div className="mt-6">
+                <ClientText client={second} />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="on-ink band" aria-labelledby="classroom">
+        <div className="wrap">
+          <div className="grid items-end gap-6 md:grid-cols-12">
+            <h2 id="classroom" className="display t-xl md:col-span-7">
+              In the classroom
+            </h2>
+            <p className="t-lead mute md:col-span-5">We teach what we practise. Two programmes so far, both in Lagos.</p>
+          </div>
+          <div className="mt-[clamp(2.5rem,6vw,5rem)] grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {events.map((event, index) => (
+              <article key={event.name} className={index === 1 ? 'md:mt-24' : ''}>
+                <Picture name={event.image} ratio="4 / 3" position={index === 1 ? 'center 35%' : 'center'} />
+                <h3 className="display t-md mt-6">{event.name}</h3>
+                <p className="mt-2 font-semibold text-sun">
+                  {event.place}, {event.when}
+                </p>
+                <p className="mute mt-2 max-w-[30rem]">{event.what}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {quotes.length > 0 && (
+        <section className="band" aria-labelledby="reviews">
+          <div className="wrap">
+            <h2 id="reviews" className="display t-xl">
+              What clients say
+            </h2>
+            <div className="mt-[clamp(2rem,5vw,4rem)] grid gap-x-8 gap-y-12 md:grid-cols-2">
+              {quotes.map((review) => (
+                <figure key={review.name}>
+                  <blockquote className="t-lead">{review.quote}</blockquote>
+                  <figcaption className="mt-5">
+                    <span className="block font-semibold">{review.name}</span>
+                    <span className="mute block">{review.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CtaBand />
+    </>
+  )
+}
