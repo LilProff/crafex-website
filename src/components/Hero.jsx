@@ -1,131 +1,230 @@
-import { useRef, useEffect, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Button from './Button.jsx'
+import ArrowLink from './ArrowLink.jsx'
+import { site } from '../content/site.js'
+import { images } from '../content/images.js'
+import { MOTION_OK, motionOk } from '../lib/motion.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const profileCards = [
-  {
-    name: 'Olamide Adeyemi',
-    role: 'Founder & Creative Director',
-    initials: 'OA',
-    color: 'from-brand-500 to-violet-600',
-  },
-  {
-    name: 'Chidinma Okafor',
-    role: 'Head of Strategy',
-    initials: 'CO',
-    color: 'from-blue-500 to-cyan-600',
-  },
-  {
-    name: 'Tunde Bakare',
-    role: 'Lead Designer',
-    initials: 'TB',
-    color: 'from-emerald-500 to-teal-600',
-  },
-]
+const LEAN = 0.42
+const WORD_GAP = 0.2
 
-const Hero = () => {
-  const heroRef = useRef(null)
-  const cardsContainerRef = useRef(null)
+// The punchline, one word per piece. The pieces are arranged as one, two or three lines
+// depending on the screen (see fitHeadline).
+const words = `${site.punchline}.`.split(' ')
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-word', { autoAlpha: 0, y: 36, scale: 0.94, duration: 0.84, ease: 'expo.out', delay: 0.2 })
-      gsap.from('.hero-card', { y: 95, autoAlpha: 0, stagger: 0.1, duration: 0.82, ease: 'power3.out', delay: 0.4 })
-      gsap.from('.hero-copy', { y: 30, autoAlpha: 0, duration: 0.62, ease: 'power2.out', delay: 0.6 })
+// Picks the arrangement that lets the headline be largest, and sizes it to fit:
+// phones get one word per line; wide screens get one line or two, whichever sets bigger.
+function fitHeadline(section, headline) {
+  const width = section.clientWidth
+  const height = section.clientHeight
+  const wide = width >= 1024
+  const inset = parseFloat(getComputedStyle(headline).left) || 20
+  const available = width - inset * 2
+  section.style.setProperty('--hero-size', '100px')
+  const ems = [...headline.querySelectorAll('.hero-line > span')].map(
+    (span) => span.getBoundingClientRect().width / 100,
+  )
+  const foot = section.querySelector('.hero-foot')
+  const room = foot ? foot.offsetTop - headline.offsetTop - 20 : height * 0.5
+  const fit = (lineEms) => Math.min(available / Math.max(...lineEms), room / (lineEms.length * 0.86))
 
-      const heroTimeline = gsap.timeline({
-        scrollTrigger: { trigger: heroRef.current, start: 'top top', end: '+=80%', scrub: 1, pin: true }
-      })
+  let lines = 3
+  let size = fit(ems)
+  if (wide) {
+    const oneLine = Math.min(fit([ems[0] + WORD_GAP + ems[1] + WORD_GAP + ems[2]]), height * 0.4)
+    const twoLines = fit([ems[0] + WORD_GAP + ems[1], ems[2]])
+    lines = twoLines >= oneLine ? 2 : 1
+    size = Math.max(oneLine, twoLines)
+  }
+  section.dataset.lines = String(lines)
+  section.style.setProperty('--hero-size', `${Math.max(40, Math.floor(size))}px`)
+}
 
-      heroTimeline
-        .to('.hero-card:nth-child(1)', { x: '-12vw', y: '4vh', rotate: -12, ease: 'none' }, 0)
-        .to('.hero-card:nth-child(3)', { x: '12vw', y: '-3vh', rotate: 12, ease: 'none' }, 0)
-        .to('.hero-card:nth-child(2)', { y: '-6vh', rotate: 3, scale: 1.05, ease: 'none' }, 0)
-        .to('.hero-word', { scale: 1.12, y: '-4vh', ease: 'none' }, 0)
-        .to('.hero-copy', { autoAlpha: 0, y: 40, ease: 'none' }, 0.3)
+// Corner points of the leaning stroke, clockwise from top left. The stroke is placed
+// so that it crosses the headline, wherever the headline has ended up.
+function strokePoints(section, headline) {
+  const width = section.clientWidth
+  const height = section.clientHeight
+  const wide = width >= 1024
+  const box = headline.getBoundingClientRect()
+  const origin = section.getBoundingClientRect()
+  const headTop = box.top - origin.top
+  const headLeft = box.left - origin.left
+  const crossY = headTop + box.height / 2
+  const foot = section.querySelector('.hero-foot')
+  const footTop = foot ? foot.offsetTop : height * 0.7
 
-      cardsContainerRef.current?.querySelectorAll('.hero-card').forEach((card, i) => {
-        gsap.to(card, {
-          duration: 4 + Math.random() * 2,
-          y: `+=${6 + Math.random() * 8}`,
-          rotationX: `+=${Math.random() * 2 - 1}`,
-          rotationY: `+=${Math.random() * 2 - 1}`,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        })
-      })
-    }, heroRef)
+  const top = wide ? height * 0.1 : Math.max(headTop - height * 0.035, 56)
+  const bottom = wide ? height * 0.92 : Math.min(headTop + box.height + height * 0.03, footTop - 14)
+  const run = (bottom - top) * LEAN
+  const thickness = width * (wide ? 0.15 : 0.28)
+  const crossX = headLeft + box.width * (wide ? 0.6 : 0.36)
+  let left = crossX - (bottom - crossY) * LEAN
+  left = Math.min(left, width - run - thickness - 8)
+  return [
+    [left + run, top],
+    [left + run + thickness, top],
+    [left + thickness, bottom],
+    [left, bottom],
+  ]
+}
 
-    return () => ctx.revert()
-  }, [])
+// Hands the stroke's corners to the stylesheet, which draws the window from them.
+// The stylesheet blends each corner towards the screen's own corner as --o goes from 0 to 1.
+function placeStroke(windowEl, points) {
+  points.forEach(([x, y], index) => {
+    windowEl.style.setProperty(`--x${index + 1}`, `${x.toFixed(1)}px`)
+    windowEl.style.setProperty(`--y${index + 1}`, `${y.toFixed(1)}px`)
+  })
+}
 
+function Headline({ as: Tag = 'h1', decorative = false, className = '', innerRef }) {
   return (
-    <section ref={heroRef} className="poster-section divider-grid bg-[#643D91] flex items-center justify-center h-screen">
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <span className="hero-word font-display text-white/35 text-[28vw] md:text-[22vw] leading-none tracking-[-0.055em] whitespace-nowrap select-none">
-          CRAFÉX
+    <Tag ref={innerRef} className={`hero-type display ${className}`} aria-hidden={decorative || undefined}>
+      {words.map((word, index) => (
+        <span key={word} className="hero-line rise" style={{ '--i': index }}>
+          <span>{word}</span>
         </span>
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center justify-center w-full px-6" style={{ perspective: '1400px' }}>
-        <div ref={cardsContainerRef} className="relative w-[260px] h-[340px] md:w-[300px] md:h-[400px] mb-8" style={{ transformStyle: 'preserve-3d' }}>
-          {profileCards.map((card, i) => (
-            <div key={card.name} className="hero-card absolute rounded-2xl overflow-hidden"
-              style={{
-                width: '100%',
-                height: '100%',
-                background: '#0F172A',
-                color: 'white',
-                border: '1px solid rgba(255,255,255,0.16)',
-                boxShadow: `32px 48px 80px rgba(0,0,0,0.45)`,
-                transform: `translateZ(${(2 - i) * 30}px) rotateY(${(i - 1) * 8}deg) rotateX(${(i === 1 ? -3 : i === 0 ? 5 : -2)}deg)`,
-                zIndex: 3 - i,
-              }}>
-              <div className="relative w-full h-full overflow-hidden">
-                <div className="absolute inset-0 pointer-events-none" style={{
-                  background: 'linear-gradient(115deg, rgba(255,255,255,0.18), transparent 34%, rgba(0,0,0,0.32))',
-                  mixBlendMode: 'screen',
-                }} />
-                <div className={`w-full h-full bg-gradient-to-br ${card.color} flex flex-col items-center justify-center text-white p-6`}>
-                  <div className="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl font-bold mb-4 border border-white/20">
-                    {card.initials}
-                  </div>
-                  <h3 className="text-lg font-semibold text-center">{card.name}</h3>
-                  <p className="text-sm text-white/70 text-center mt-1">{card.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="hero-copy text-center max-w-xl pointer-events-auto">
-          <h2 className="text-2xl md:text-4xl font-semibold text-white leading-tight tracking-tight mb-3">
-            We craft digital experiences that elevate brands.
-          </h2>
-          <p className="text-sm text-white/60 mb-6">
-            Strategy, design, and content for ambitious companies across Nigeria and Africa.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link to="/projects" className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 transition-all">
-              View Our Work &#8594;
-            </Link>
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold text-white/70 hover:text-white transition-colors">
-              Get in Touch
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute bottom-6 left-6 right-6 z-10 flex items-end justify-between text-white/40 text-[10px] uppercase tracking-[0.18em] pointer-events-none">
-        <span>Q4_24 &middot; Lagos, NG</span>
-        <span className="font-hand text-base tracking-normal normal-case text-white/50">"We no dey do ordinary"</span>
-      </div>
-    </section>
+      ))}
+    </Tag>
   )
 }
 
-export default Hero
+// The photograph printed in the brand purple, so paper-coloured type reads on any part of it.
+function PurplePrint({ photo }) {
+  return (
+    <>
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.15]"
+        style={{ objectPosition: '50% 28%' }}
+      />
+      <div className="absolute inset-0 bg-purple mix-blend-multiply" />
+    </>
+  )
+}
+
+export default function Hero() {
+  const wrap = useRef(null)
+  const root = useRef(null)
+  const frame = useRef(null)
+  const statement = useRef(null)
+  const head = useRef(null)
+  const shade = useRef(null)
+  const [opens, setOpens] = useState(motionOk)
+
+  useEffect(() => {
+    const section = root.current
+    const windowEl = frame.current
+    const headline = head.current
+    const place = () => {
+      fitHeadline(section, headline)
+      placeStroke(windowEl, strokePoints(section, headline))
+    }
+    place()
+    // The headline is measured again once the real typeface has arrived.
+    document.fonts?.ready.then(() => {
+      place()
+      ScrollTrigger.refresh()
+    })
+
+    // The opening screen holds still (it is "sticky" inside a taller wrapper) while the
+    // visitor scrolls; the scroll position drives the window from stroke to full screen.
+    const mm = gsap.matchMedia()
+    mm.add(MOTION_OK, () => {
+      setOpens(true)
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: wrap.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.5,
+          onRefresh: place,
+        },
+      })
+      timeline
+        .fromTo(windowEl, { '--o': 0 }, { '--o': 1, ease: 'power2.inOut', duration: 1 }, 0)
+        .fromTo(shade.current, { opacity: 0 }, { opacity: 0.18, ease: 'none', duration: 1 }, 0)
+        .fromTo(
+          statement.current,
+          { autoAlpha: 0, y: 40 },
+          { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.3 },
+          0.72,
+        )
+        .to({}, { duration: 0.2 })
+      return () => setOpens(false)
+    })
+
+    let frameId = 0
+    const onResize = () => {
+      cancelAnimationFrame(frameId)
+      frameId = requestAnimationFrame(place)
+    }
+    window.addEventListener('resize', onResize)
+    return () => {
+      cancelAnimationFrame(frameId)
+      window.removeEventListener('resize', onResize)
+      mm.revert()
+    }
+  }, [])
+
+  // The wrapper changes height when the opening effect switches on or off.
+  useEffect(() => {
+    ScrollTrigger.refresh()
+  }, [opens])
+
+  const photo = images.hero
+  const startLines = typeof window !== 'undefined' && window.innerWidth >= 1024 ? '1' : '3'
+
+  return (
+    <>
+      <div ref={wrap} className={`hero-wrap ${opens ? 'is-opening' : ''}`}>
+        <section ref={root} className="hero" aria-label="Introduction" data-lines={startLines}>
+          <Headline innerRef={head} />
+
+          <div className="hero-foot settle">
+            <p className="t-lead">{site.what}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Button to="/contact#enquiry" variant="purple">
+                Start an enquiry
+              </Button>
+              <ArrowLink to="/work">See our work</ArrowLink>
+            </div>
+          </div>
+
+          <div className="hero-window-outer">
+            <div ref={frame} className="hero-window">
+              <PurplePrint photo={photo} />
+              <div ref={shade} className="absolute inset-0 bg-ink opacity-0" />
+              <Headline as="div" decorative className="text-paper" />
+              <p ref={statement} className="hero-statement display invisible text-paper opacity-0">
+                {site.statement}
+              </p>
+            </div>
+          </div>
+
+          {photo.standIn && (
+            <span className="standin-tag" style={{ left: 'auto', right: 0 }}>
+              Stand-in photo
+            </span>
+          )}
+        </section>
+      </div>
+
+      {/* Shown only to visitors who have asked their device for less motion. */}
+      {!opens && (
+        <section className="on-purple band relative overflow-hidden">
+          <PurplePrint photo={{ ...photo, alt: '' }} />
+          <div className="wrap relative">
+            <p className="display t-lg max-w-[20em]">{site.statement}</p>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}

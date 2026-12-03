@@ -1,0 +1,87 @@
+# Craféx Creative website
+
+Rebuilt 2 to 3 December 2026 from the client's filled information form. Five pages: Home,
+Work, Services, About, Contact. The old site in `Documents\crafex-portfolio` is untouched.
+
+## See it on this computer
+
+Open a terminal in this folder and run:
+
+    npm install      (first time only)
+    npm run dev      (then open http://localhost:5183)
+
+Other commands: `npm test` runs the checks, `npm run build` makes the files that go online.
+
+## Where things are
+
+| To change | Open |
+|---|---|
+| Name, punchline, phone, email, socials, story, booking terms | `src/content/site.js` |
+| The six services | `src/content/services.js` |
+| Clients, events, reviews | `src/content/work.js` |
+| Team | `src/content/team.js` |
+| The six steps | `src/content/process.js` |
+| Questions and answers | `src/content/faqs.js` |
+| Pictures | `src/content/images.js` and `public/standins/` |
+| Colours, lettering, the look | `src/index.css` and `tailwind.config.js` |
+
+Design decisions are written down in `docs/superpowers/specs/2026-12-02-crafex-redesign-design.md`
+and `.impeccable/surfaces/src-pages-home-jsx.md`. Lettering is Mona Sans (chosen by the owner on
+3 December 2026), stored with the site, so no outside font service is used.
+
+## Link previews
+
+`public/share.png` is the picture WhatsApp, Instagram and others show when the site is shared.
+The full address of that picture is written in `index.html`; change
+`https://crafex-website.vercel.app` there to `https://crafexcreative.com` once the site moves.
+
+## Swapping a stand-in picture for a real one
+
+1. Put the real photo in `public/photos/`.
+2. In `src/content/images.js`, change that entry's `src` to the new file, write a true `alt`
+   description, and set `standIn` to `false`.
+
+The yellow "Stand-in photo" tag disappears by itself. The opening picture on the home page is
+printed in purple on purpose; a real photo there gets the same treatment.
+
+## Showing a client review
+
+In `src/content/work.js`, type the client's words into the empty `quote`. The "What clients
+say" section on the Work page appears once at least one quote is filled in.
+
+## Switching on email delivery for the contact form
+
+Until this is done, the form sends through WhatsApp or the visitor's own email app (both
+really reach Craféx; nothing is faked).
+
+1. Go to web3forms.com, enter `crafexcreative@gmail.com`, and they email an access key to
+   that inbox. It is free.
+2. In Vercel, open the project, then Settings, then Environment Variables. Add one named
+   `VITE_WEB3FORMS_KEY` with that key as the value, and redeploy.
+
+The key is not a password, but still keep it out of this folder and out of chat.
+
+## Booking calendar
+
+When the client has a booking link, paste it into `bookingUrl` in `src/content/site.js`. A
+"Book a free first chat" link then appears on the Contact page.
+
+## Still waiting on the client
+
+- Real photos and videos, and the logo's original design file
+- What was done for Parcels Nigeria and Two Shoes Production
+- The words of the two reviews (Olanrewaju Olamuyiwa, Tolulope Oguntade)
+- A few lines about each team member, and their photos
+- Facebook page address (LinkedIn and YouTube if they have them)
+- Booking calendar link, opening hours
+- Who has the login for crafexcreative.com
+- Confirmation that the three named clients are happy to be shown
+
+## Not built yet (agreed)
+
+- The editing screen for the client, and the blog. To be done after the client approves the look.
+- Putting the site on crafexcreative.com and setting up official email.
+- The site's code lives in GitHub (LilProff/crafex-website). The working copy for git is
+  `C:\Users\Trucksoft IT\dev\crafex-website`, outside OneDrive, because OneDrive damages git
+  folders. This folder (`clc\crafex`) is where the site was built; copy changes across before
+  committing.
