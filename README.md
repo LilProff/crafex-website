@@ -18,7 +18,7 @@ Other commands: `npm test` runs the checks, `npm run build` makes the files that
 |---|---|
 | Name, punchline, phone, email, socials, story, booking terms | `src/content/site.js` |
 | The six services | `src/content/services.js` |
-| Clients, events, reviews | `src/content/work.js` |
+| Clients, brand logos, events, reviews | `src/content/work.js` and `public/logos/` |
 | Team | `src/content/team.js` |
 | The six steps | `src/content/process.js` |
 | Questions and answers | `src/content/faqs.js` |
@@ -43,6 +43,20 @@ The full address of that picture is written in `index.html`; change
 
 The yellow "Stand-in photo" tag disappears by itself. The opening picture on the home page is
 printed in purple on purpose; a real photo there gets the same treatment.
+
+## Adding a client logo
+
+Every brand in `brands` (in `src/content/work.js`) shows in the moving row on the home page and
+in the grid on the Work page. A brand without a logo shows its name until one arrives.
+
+1. Save the logo picture anywhere (a WhatsApp photo or screenshot on a plain background is fine).
+2. In a terminal in this folder, run
+   `python -I scripts/make-logo.py "<the picture>" public/logos/<brand-name>.png`
+   (needs Python with Pillow). It redraws the logo in the site's dark ink and prints a number.
+3. In `brands`, set that brand's `logo` to `<brand-name>` and its `ratio` to the printed number.
+4. Run `npm test`; it checks every logo file is there.
+
+A new brand is one more line in `brands`. Only add brands the client has confirmed.
 
 ## Showing a client review
 
@@ -69,13 +83,12 @@ When the client has a booking link, paste it into `bookingUrl` in `src/content/s
 ## Still waiting on the client
 
 - Real photos and videos, and the logo's original design file
-- What was done for Parcels Nigeria and Two Shoes Production
+- Logos for Fly With Feyi, Fundlush, GamesHut, United Sports of Africa, Two Shoes Productions
 - The words of the two reviews (Olanrewaju Olamuyiwa, Tolulope Oguntade)
 - A few lines about each team member, and their photos
 - Facebook page address (LinkedIn and YouTube if they have them)
 - Booking calendar link, opening hours
 - Who has the login for crafexcreative.com
-- Confirmation that the three named clients are happy to be shown
 
 ## Not built yet (agreed)
 

@@ -1,7 +1,8 @@
+import { existsSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { site } from '../src/content/site.js'
 import { services, platforms, engagements } from '../src/content/services.js'
-import { clients, events, reviews, publishedReviews } from '../src/content/work.js'
+import { clients, events, reviews, publishedReviews, brands } from '../src/content/work.js'
 import { team } from '../src/content/team.js'
 import { steps } from '../src/content/process.js'
 import { faqGroups } from '../src/content/faqs.js'
@@ -86,5 +87,43 @@ describe('site content', () => {
     for (const ghost of ['Adeyemi', 'PayBridge', '901 234', 'Greenfield', 'NovaHomes', 'lorem']) {
       expect(blob.toLowerCase()).not.toContain(ghost.toLowerCase())
     }
+  })
+
+  it('lists all seventeen brands once each', () => {
+    const names = brands.map((b) => b.name)
+    expect(names).toHaveLength(17)
+    expect(new Set(names).size).toBe(17)
+    for (const name of [
+      'Virtual Focus Accountants', 'Finnovo', 'Next Page Tutors', 'The Chef’s Table', 'Fly With Feyi',
+      'TADD Events', 'Fundlush', 'GamesHut', 'Zylus Homes & Property', 'Larry Exotic Autos',
+      'Regville Associates', 'The Wealth Foundation', 'Iris Express', 'Velanta Solutions',
+      'United Sports of Africa', 'Parcels Nigeria', 'Two Shoes Productions',
+    ]) {
+      expect(names).toContain(name)
+    }
+  })
+
+  it('has a file and a shape for every brand logo', () => {
+    const withLogo = brands.filter((b) => b.logo)
+    expect(withLogo).toHaveLength(12)
+    for (const b of withLogo) {
+      expect(existsSync(new URL(`../public/logos/${b.logo}.png`, import.meta.url))).toBe(true)
+      expect(b.ratio).toBeGreaterThan(0)
+    }
+    const nameOnly = brands.filter((b) => !b.logo)
+    expect(nameOnly.map((b) => b.name).sort()).toEqual(
+      ['Fly With Feyi', 'Fundlush', 'GamesHut', 'Two Shoes Productions', 'United Sports of Africa'],
+    )
+    for (const b of nameOnly) expect(b.ratio).toBe(0)
+  })
+
+  it('carries the client’s write-ups', () => {
+    for (const client of clients) expect(client.story).toHaveLength(2)
+    expect(events[0].story).toHaveLength(2)
+    expect(clients[2].name).toBe('Two Shoes Productions')
+    const blob = JSON.stringify({ clients, events })
+    expect(blob).not.toContain('Parcel Nigeria')
+    expect(blob).not.toContain('�')
+    expect(blob).not.toContain('  ')
   })
 })

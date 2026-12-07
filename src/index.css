@@ -1102,3 +1102,139 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Logo stream and brand grid ---------- */
+/* Logos are sized in pixels for wide screens (src/lib/logos.js) and scaled down on phones. */
+.brands {
+  --logo-scale: 1;
+  --logo-row: 64px;
+}
+@media (max-width: 639px) {
+  .brands {
+    --logo-scale: 0.78;
+  }
+}
+.brand-logo {
+  width: calc(var(--w) * var(--logo-scale));
+  max-width: none;
+  height: auto;
+}
+.brand-name {
+  font-weight: 680;
+  font-stretch: 112%;
+  font-size: calc(0.95rem * var(--logo-scale));
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.stream {
+  --stream-gap: clamp(2.75rem, 5vw, 4.75rem);
+  padding-top: clamp(2.75rem, 6vw, 4.75rem);
+  /* no bottom padding: the next section's own top space separates them */
+}
+.stream-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.stream-toggle {
+  flex: none;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgb(27 16 34 / 0.22);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.stream-toggle:hover {
+  border-color: rgb(27 16 34 / 0.45);
+  background: var(--paper-deep);
+}
+.stream-view {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.stream-track {
+  display: flex;
+  width: max-content;
+  animation: stream 50s linear infinite;
+}
+.stream-view:hover .stream-track,
+.stream-view.is-paused .stream-track {
+  animation-play-state: paused;
+}
+/* Each copy carries its own trailing gap, so sliding by half the track lands exactly on the start. */
+.stream-row {
+  display: flex;
+  align-items: center;
+  gap: var(--stream-gap);
+  padding-right: var(--stream-gap);
+}
+.stream-row > li {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: calc(var(--logo-row) * var(--logo-scale));
+}
+@keyframes stream {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stream-track {
+    width: auto;
+    animation: none !important;
+  }
+  .stream-view {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .stream-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem 2.25rem;
+    padding-inline: var(--gutter);
+  }
+  .stream-row[aria-hidden],
+  .stream-toggle {
+    display: none;
+  }
+}
+
+/* Work page: every brand, still, in a hairline grid. Logos a little larger than in the stream. */
+.brand-grid {
+  --logo-scale: 1.15;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  border-top: 1px solid rgb(27 16 34 / 0.14);
+  border-left: 1px solid rgb(27 16 34 / 0.14);
+}
+.brand-grid > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(7rem, 12vw, 9.5rem);
+  padding: 1.5rem;
+  border-right: 1px solid rgb(27 16 34 / 0.14);
+  border-bottom: 1px solid rgb(27 16 34 / 0.14);
+}
+.brand-grid .brand-name {
+  white-space: normal;
+  text-align: center;
+}
+@media (max-width: 639px) {
+  .brand-grid {
+    --logo-scale: 0.8;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-grid > li {
+    min-height: 6.5rem;
+    padding: 1rem 0.75rem;
+  }
+}
