@@ -42,28 +42,33 @@ export default function ProcessRail() {
     return () => mm.revert()
   }, [])
 
+  // The plain <div> belongs to React and is never moved. Pinning moves the <section> into a
+  // wrapper GSAP creates; without this <div>, leaving the page made React try to remove the
+  // section from a parent it no longer had, which blanked the whole site.
   return (
-    <section ref={root} className="rail on-ink band" aria-labelledby="how-we-work">
-      <div className="wrap grid items-end gap-6 md:grid-cols-12">
-        <h2 id="how-we-work" className="display t-xl md:col-span-7">
-          How we work
-        </h2>
-        <p className="t-lead mute md:col-span-5">
-          Six steps from the first chat to delivery. You approve the work before anything is published.
-        </p>
-      </div>
-      <div className="rail-viewport mt-[clamp(2.5rem,6vw,5rem)]">
-        <ol ref={track} className="rail-track wrap">
-          {steps.map((step) => (
-            <li key={step.n} className="rail-step">
-              <span className="display block text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.8] text-lilac">{step.n}</span>
-              <h3 className="display t-md mt-5">{step.title}</h3>
-              <p className="mute mt-2 max-w-[22rem]">{step.body}</p>
-              <p className="mt-4 font-semibold text-sun">{step.term}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+    <div>
+      <section ref={root} className="rail on-ink band" aria-labelledby="how-we-work">
+        <div className="wrap grid items-end gap-6 md:grid-cols-12">
+          <h2 id="how-we-work" className="display t-xl md:col-span-7">
+            How we work
+          </h2>
+          <p className="t-lead mute md:col-span-5">
+            Six steps from the first chat to delivery. You approve the work before anything is published.
+          </p>
+        </div>
+        <div className="rail-viewport mt-[clamp(2.5rem,6vw,5rem)]">
+          <ol ref={track} className="rail-track wrap">
+            {steps.map((step) => (
+              <li key={step.n} className="rail-step">
+                <span className="display block text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.8] text-lilac">{step.n}</span>
+                <h3 className="display t-md mt-5">{step.title}</h3>
+                <p className="mute mt-2 max-w-[22rem]">{step.body}</p>
+                <p className="mt-4 font-semibold text-sun">{step.term}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </div>
   )
 }
