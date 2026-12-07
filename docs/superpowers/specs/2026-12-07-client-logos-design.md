@@ -58,7 +58,9 @@ real work photos arrive.
 - **Content:** a `brands` list in `src/content/work.js` (name, logo file or none). Client
   write-ups become a list of paragraphs. "Write-up to come" stays for any client without one.
 - **Stream:** two copies of the row sliding left on a loop, the second copy hidden from screen
-  readers. Edges fade out. It pauses when the pointer is over it or a keyboard user tabs in.
+  readers. Edges fade out. It pauses while a mouse pointer is over it, and a Pause button
+  stops it for everyone, keyboard and phone users included. (Built this way: the logos can't
+  be tabbed to, so the button is the keyboard control.)
   For people who have turned motion off, it is a still, wrapped grid. Each logo has its brand
   name as its description.
 - **Work page grid:** the same tiles, still, under the three write-ups, headed with the full

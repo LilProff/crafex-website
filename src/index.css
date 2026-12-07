@@ -1122,7 +1122,7 @@
 .brand-name {
   font-weight: 680;
   font-stretch: 112%;
-  font-size: calc(0.95rem * var(--logo-scale));
+  font-size: max(0.8125rem, calc(0.95rem * var(--logo-scale)));
   letter-spacing: -0.01em;
   line-height: 1.1;
   white-space: nowrap;
@@ -1153,8 +1153,10 @@
   border-color: rgb(27 16 34 / 0.45);
   background: var(--paper-deep);
 }
+/* Capped at the page width: one copy of the row is always wider than this, so no gap shows. */
 .stream-view {
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 108rem;
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -1164,9 +1166,14 @@
   width: max-content;
   animation: stream 50s linear infinite;
 }
-.stream-view:hover .stream-track,
 .stream-view.is-paused .stream-track {
   animation-play-state: paused;
+}
+/* Pointing at the row pauses it, but only with a mouse: on phones a tap would "stick". */
+@media (hover: hover) {
+  .stream-view:hover .stream-track {
+    animation-play-state: paused;
+  }
 }
 /* Each copy carries its own trailing gap, so sliding by half the track lands exactly on the start. */
 .stream-row {
