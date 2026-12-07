@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero.jsx'
+import LogoStream from '../components/LogoStream.jsx'
 import ServiceList from '../components/ServiceList.jsx'
 import ProcessRail from '../components/ProcessRail.jsx'
 import CtaBand from '../components/CtaBand.jsx'
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <LogoStream />
 
       <section className="band" aria-labelledby="what-we-do">
         <div className="wrap mb-[clamp(2rem,5vw,4rem)] grid items-end gap-6 md:grid-cols-12">
@@ -34,7 +36,7 @@ export default function Home() {
       <section className="on-purple band" aria-labelledby="worked-with">
         <div className="wrap">
           <h2 id="worked-with" className="display t-md">
-            Brands we have worked with
+            Work we can tell you about
           </h2>
           <ul className="mt-[clamp(1.5rem,4vw,3rem)]">
             {clients.map((client) => (

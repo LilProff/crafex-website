@@ -1,8 +1,19 @@
 import PageHead from '../components/PageHead.jsx'
 import Picture from '../components/Picture.jsx'
 import CtaBand from '../components/CtaBand.jsx'
-import { clients, events, publishedReviews } from '../content/work.js'
+import BrandTile from '../components/BrandTile.jsx'
+import { clients, events, brands, publishedReviews } from '../content/work.js'
 import { useTitle } from '../lib/motion.js'
+
+function Story({ story, className = '' }) {
+  return (
+    <div className={`space-y-3 ${className}`}>
+      {story.map((paragraph, i) => (
+        <p key={i}>{paragraph}</p>
+      ))}
+    </div>
+  )
+}
 
 function ClientText({ client }) {
   const meta = [client.kind, client.when].filter(Boolean).join(', ')
@@ -10,7 +21,11 @@ function ClientText({ client }) {
     <div>
       <h2 className="display t-lg">{client.name}</h2>
       {meta && <p className="mt-3 font-semibold">{meta}</p>}
-      <p className={`mt-2 max-w-[30rem] ${client.note ? '' : 'mute'}`}>{client.note || 'Write-up to come.'}</p>
+      {client.story.length > 0 ? (
+        <Story story={client.story} className="mt-3 max-w-[34rem]" />
+      ) : (
+        <p className="mute mt-2 max-w-[30rem]">Write-up to come.</p>
+      )}
     </div>
   )
 }
@@ -54,6 +69,24 @@ export default function Work() {
         </div>
       </section>
 
+      <section className="brands pb-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="every-brand">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <h2 id="every-brand" className="display t-lg">
+              Every brand we have worked with
+            </h2>
+            <p className="mute font-semibold">{brands.length} brands</p>
+          </div>
+          <ul className="brand-grid mt-[clamp(1.75rem,4vw,3rem)]">
+            {brands.map((brand) => (
+              <li key={brand.name}>
+                <BrandTile brand={brand} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="on-ink band" aria-labelledby="classroom">
         <div className="wrap">
           <div className="grid items-end gap-6 md:grid-cols-12">
@@ -70,7 +103,7 @@ export default function Work() {
                 <p className="mt-2 font-semibold text-sun">
                   {event.place}, {event.when}
                 </p>
-                <p className="mute mt-2 max-w-[30rem]">{event.what}</p>
+                <Story story={event.story} className="mute mt-2 max-w-[34rem]" />
               </article>
             ))}
           </div>
