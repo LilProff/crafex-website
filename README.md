@@ -53,6 +53,12 @@ in the grid on the Work page. A brand without a logo shows its name until one ar
 2. In a terminal in this folder, run
    `python -I scripts/make-logo.py "<the picture>" public/logos/<brand-name>.png`
    (needs Python with Pillow). It redraws the logo in the site's dark ink and prints a number.
+   Look at the result (open the new file in `public/logos/`). Two options if it looks wrong:
+   - **Light lettering on a dark circle or square** (a badge, like Graces Cuisine or Two Shoes)
+     comes out as a solid blob. Add `--knockout` at the end: the dark shape becomes ink and the
+     lettering is cut out of it.
+   - **Thin or pale parts missing** (a faint outline): add a smaller fade number at the end,
+     for example `... public/logos/<brand-name>.png 0.2` (the usual is 0.3).
 3. In `brands`, set that brand's `logo` to `<brand-name>` and its `ratio` to the printed number.
 4. Run `npm test`; it checks every logo file is there.
 
