@@ -53,14 +53,22 @@ describe('site content', () => {
     expect(steps.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6])
   })
 
-  it('marks every picture as a stand-in with a description', () => {
+  it('marks every stock picture as a stand-in, and every picture has a description', () => {
     const entries = Object.values(images)
     expect(entries.length).toBeGreaterThan(0)
     for (const img of entries) {
-      expect(img.standIn).toBe(true)
       expect(img.alt.length).toBeGreaterThan(10)
-      expect(img.src.startsWith('/standins/')).toBe(true)
+      if (img.src.startsWith('/standins/')) expect(img.standIn).toBe(true)
+      else {
+        expect(img.src.startsWith('/photos/')).toBe(true)
+        expect(img.standIn).toBe(false)
+        expect(existsSync(new URL(`../public${img.src}`, import.meta.url))).toBe(true)
+      }
     }
+  })
+
+  it('shows the real United Sports of Africa camp photo', () => {
+    expect(images.usa).toMatchObject({ src: '/photos/usa-camp.jpg', standIn: false })
   })
 
   it('every client and event picture key exists', () => {
@@ -89,15 +97,16 @@ describe('site content', () => {
     }
   })
 
-  it('lists all seventeen brands once each', () => {
+  it('lists all twenty brands once each', () => {
     const names = brands.map((b) => b.name)
-    expect(names).toHaveLength(17)
-    expect(new Set(names).size).toBe(17)
+    expect(names).toHaveLength(20)
+    expect(new Set(names).size).toBe(20)
     for (const name of [
       'Virtual Focus Accountants', 'Finnovo', 'Next Page Tutors', 'The Chef’s Table', 'Fly With Feyi',
       'TADD Events', 'Fundlush', 'GamesHut', 'Zylus Homes & Property', 'Larry Exotic Autos',
       'Regville Associates', 'The Wealth Foundation', 'Iris Express', 'Velanta Solutions',
-      'United Sports of Africa', 'Parcels Nigeria', 'Two Shoes Productions',
+      'United Sports of Africa', 'Parcels Nigeria', 'Two Shoes Production',
+      'Graces Cuisine', 'Indomie', 'Pocari Sweat',
     ]) {
       expect(names).toContain(name)
     }
@@ -105,23 +114,22 @@ describe('site content', () => {
 
   it('has a file and a shape for every brand logo', () => {
     const withLogo = brands.filter((b) => b.logo)
-    expect(withLogo).toHaveLength(12)
+    expect(withLogo).toHaveLength(19)
     for (const b of withLogo) {
       expect(existsSync(new URL(`../public/logos/${b.logo}.png`, import.meta.url))).toBe(true)
       expect(b.ratio).toBeGreaterThan(0)
     }
     const nameOnly = brands.filter((b) => !b.logo)
-    expect(nameOnly.map((b) => b.name).sort()).toEqual(
-      ['Fly With Feyi', 'Fundlush', 'GamesHut', 'Two Shoes Productions', 'United Sports of Africa'],
-    )
+    expect(nameOnly.map((b) => b.name)).toEqual(['Fundlush'])
     for (const b of nameOnly) expect(b.ratio).toBe(0)
   })
 
   it('carries the client’s write-ups', () => {
     for (const client of clients) expect(client.story).toHaveLength(2)
     expect(events[0].story).toHaveLength(2)
-    expect(clients[2].name).toBe('Two Shoes Productions')
-    const blob = JSON.stringify({ clients, events })
+    expect(clients[2].name).toBe('Two Shoes Production')
+    const blob = JSON.stringify({ clients, events, brands })
+    expect(blob).not.toContain('Productions')
     expect(blob).not.toContain('Parcel Nigeria')
     expect(blob).not.toContain('�')
     expect(blob).not.toContain('  ')

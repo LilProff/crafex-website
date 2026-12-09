@@ -26,38 +26,42 @@ export const clients = [
     image: 'parcels',
   },
   {
-    slug: 'two-shoes-productions',
-    name: 'Two Shoes Productions',
+    slug: 'two-shoes-production',
+    name: 'Two Shoes Production',
     kind: '',
     when: '',
     story: [
-      'Every great film includes a story and how this is told can be key. Throughout the project, we produced interesting content for Two Shoes Productions which reflected the film and enabled the brand to further tell its story to its target market.',
+      'Every great film includes a story and how this is told can be key. Throughout the project, we produced interesting content for Two Shoes Production which reflected the film and enabled the brand to further tell its story to its target market.',
       'We analysed the creative nature of the project, and then developed content to successfully tell the brand’s vision. It was essential that this content was both interesting and allowed for a connection with the target audience.',
     ],
     image: 'twoshoes',
   },
 ]
 
-// Every brand Craféx has worked with (the owner confirmed all of them on 7 December 2026).
+// Every brand Craféx has worked with (owner confirmed 17 on 7 December 2026; Graces Cuisine,
+// Indomie and Pocari Sweat added from the owner's logo files on 8 December 2026).
 // `logo` is a file name in public/logos/ ('' until the client sends one, and the name shows instead).
 // `ratio` is the logo's width divided by its height, as printed by scripts/make-logo.py.
 // Names without a logo are spread out so they don't bunch together in the moving row.
 export const brands = [
+  { name: 'Indomie', logo: 'indomie', ratio: 1.29 },
   { name: 'Virtual Focus Accountants', logo: 'virtual-focus-accountants', ratio: 2.49 },
   { name: 'Finnovo', logo: 'finnovo', ratio: 3.83 },
-  { name: 'Fly With Feyi', logo: '', ratio: 0 },
+  { name: 'Fly With Feyi', logo: 'fly-with-feyi', ratio: 1.04 },
+  { name: 'Pocari Sweat', logo: 'pocari-sweat', ratio: 1.7 },
   { name: 'Next Page Tutors', logo: 'next-page-tutors', ratio: 5.79 },
   { name: 'The Chef’s Table', logo: 'the-chefs-table', ratio: 1.41 },
-  { name: 'United Sports of Africa', logo: '', ratio: 0 },
+  { name: 'United Sports of Africa', logo: 'united-sports-of-africa', ratio: 1.46 },
   { name: 'TADD Events', logo: 'tadd-events', ratio: 2.0 },
+  { name: 'Graces Cuisine', logo: 'graces-cuisine', ratio: 1.0 },
   { name: 'Zylus Homes & Property', logo: 'zylus-homes-property', ratio: 0.95 },
   { name: 'Fundlush', logo: '', ratio: 0 },
   { name: 'Parcels Nigeria', logo: 'parcels-nigeria', ratio: 1.11 },
   { name: 'Larry Exotic Autos', logo: 'larry-exotic-autos', ratio: 2.66 },
-  { name: 'GamesHut', logo: '', ratio: 0 },
+  { name: 'GamesHut', logo: 'gameshut', ratio: 1.55 },
   { name: 'The Wealth Foundation', logo: 'the-wealth-foundation', ratio: 3.01 },
   { name: 'Iris Express', logo: 'iris-express', ratio: 2.12 },
-  { name: 'Two Shoes Productions', logo: '', ratio: 0 },
+  { name: 'Two Shoes Production', logo: 'two-shoes-production', ratio: 1.0 },
   { name: 'Regville Associates', logo: 'regville-associates', ratio: 3.83 },
   { name: 'Velanta Solutions', logo: 'velanta-solutions', ratio: 1.64 },
 ]

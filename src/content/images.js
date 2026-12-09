@@ -12,11 +12,11 @@ export const images = {
     standIn: true,
     source: pexels(17794190),
   },
+  // Real photo from the client (8 December 2026).
   usa: {
-    src: '/standins/usa.jpg',
-    alt: 'A basketball player mid-move on an outdoor court.',
-    standIn: true,
-    source: pexels(31036780),
+    src: '/photos/usa-camp.jpg',
+    alt: 'Athletes, coaches and organisers of the United Sports of Africa basketball camp in a group photo on an outdoor court.',
+    standIn: false,
   },
   camp: {
     src: '/standins/camp.jpg',
