@@ -1,10 +1,12 @@
 """Turn a client's logo picture into a one-colour logo for the site.
 
-Usage:  python -I scripts/make-logo.py <picture> public/logos/<name>.png
+Usage:  python -I scripts/make-logo.py <picture> public/logos/<name>.png [fade] [--knockout]
 
 Works on logos sent as photos or screenshots on a plain background (white, grey or black).
 Everything that differs from the background becomes site ink (#1B1022) on a see-through
-background, cropped tight. It prints "<name> <width/height>"; copy that number into the
+background, cropped tight. If faint parts of a logo disappear, give a smaller fade than the
+usual 0.30 (for example 0.2). For a badge logo (light lettering on a dark circle or square),
+add --knockout: the dark shape becomes ink and the lettering is cut out of it. It prints "<name> <width/height>"; copy that number into the
 brand's `ratio` in src/content/work.js. Needs Python 3 with Pillow (pip install pillow).
 """
 
@@ -26,8 +28,18 @@ def background(img):
     return tuple(sorted(c[i] for c in frame)[len(frame) // 2] for i in range(3))
 
 
-def make(src, out, span=SPAN):
-    img = Image.open(src).convert('RGB')
+def flatten(src):
+    """Open a picture; anything see-through is put on white first."""
+    img = Image.open(src)
+    if img.mode in ('RGBA', 'LA', 'P'):
+        img = img.convert('RGBA')
+        white = Image.new('RGBA', img.size, (255, 255, 255, 255))
+        img = Image.alpha_composite(white, img)
+    return img.convert('RGB')
+
+
+def make(src, out, span=SPAN, knockout=False):
+    img = flatten(src)
     bg = background(img)
     alpha = Image.new('L', img.size)
     a = alpha.load()
@@ -35,6 +47,12 @@ def make(src, out, span=SPAN):
     for y in range(img.height):
         for x in range(img.width):
             r, g, b = px[x, y]
+            if knockout:
+                # Badge logos (light lettering on a dark shape): the dark shape becomes ink and
+                # everything light, lettering included, is cut out of it.
+                light = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+                a[x, y] = round(255 * min(1.0, max(0.0, (0.55 - light) / 0.2)))
+                continue
             dist = ((r - bg[0]) ** 2 + (g - bg[1]) ** 2 + (b - bg[2]) ** 2) ** 0.5 / 441.7
             a[x, y] = round(255 * min(1.0, max(0.0, (dist - FLOOR) / span)))
 
@@ -58,6 +76,7 @@ def make(src, out, span=SPAN):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (3, 4):
+    args = [a for a in sys.argv[1:] if a != '--knockout']
+    if len(args) not in (2, 3):
         raise SystemExit(__doc__)
-    make(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) == 4 else SPAN)
+    make(args[0], args[1], float(args[2]) if len(args) == 3 else SPAN, '--knockout' in sys.argv)

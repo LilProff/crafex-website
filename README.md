@@ -83,7 +83,7 @@ When the client has a booking link, paste it into `bookingUrl` in `src/content/s
 ## Still waiting on the client
 
 - Real photos and videos, and the logo's original design file
-- Logos for Fly With Feyi, Fundlush, GamesHut, United Sports of Africa, Two Shoes Productions
+- A logo for Fundlush
 - The words of the two reviews (Olanrewaju Olamuyiwa, Tolulope Oguntade)
 - A few lines about each team member, and their photos
 - Facebook page address (LinkedIn and YouTube if they have them)
