@@ -1235,6 +1235,10 @@
   white-space: normal;
   text-align: center;
 }
+/* A very wide logo shrinks to fit its box instead of spilling over the edge. */
+.brand-grid .brand-logo {
+  max-width: 100%;
+}
 @media (max-width: 639px) {
   .brand-grid {
     --logo-scale: 0.8;
