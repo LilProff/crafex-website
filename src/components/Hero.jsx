@@ -102,7 +102,7 @@ function PurplePrint({ photo }) {
         src={photo.src}
         alt={photo.alt}
         className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.15]"
-        style={{ objectPosition: '50% 28%' }}
+        style={{ objectPosition: photo.position || '50% 28%' }}
       />
       <div className="absolute inset-0 bg-purple mix-blend-multiply" />
     </>

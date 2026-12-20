@@ -3,6 +3,7 @@
 import { site } from './site.js'
 import { services } from './services.js'
 import { clients } from './work.js'
+import { albums } from './gallery.js'
 
 export const navGroups = [
   {
@@ -16,6 +17,15 @@ export const navGroups = [
       ...clients.map((client) => ({ to: `/work#${client.slug}`, title: client.name, image: client.image })),
       { to: '/work#classroom', title: 'In the classroom', image: 'classroom' },
     ],
+  },
+  {
+    key: 'gallery',
+    to: '/gallery',
+    label: 'Gallery',
+    intro: 'Pictures from the classes we have taught and the events we have worked on.',
+    cta: 'See every picture',
+    layout: 'thumbs',
+    items: albums.map((album) => ({ to: `/gallery#${album.slug}`, title: album.title, image: album.cover })),
   },
   {
     key: 'services',

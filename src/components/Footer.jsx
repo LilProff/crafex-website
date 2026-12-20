@@ -10,6 +10,7 @@ import { whatsappUrl } from '../lib/enquiry.js'
 const pages = [
   { to: '/', label: 'Home' },
   { to: '/work', label: 'Work' },
+  { to: '/gallery', label: 'Gallery' },
   { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },

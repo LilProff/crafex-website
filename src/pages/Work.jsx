@@ -2,6 +2,7 @@ import PageHead from '../components/PageHead.jsx'
 import Picture from '../components/Picture.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import BrandTile from '../components/BrandTile.jsx'
+import ArrowLink from '../components/ArrowLink.jsx'
 import { clients, events, brands, publishedReviews } from '../content/work.js'
 import { useTitle } from '../lib/motion.js'
 
@@ -32,7 +33,7 @@ function ClientText({ client }) {
 
 export default function Work() {
   useTitle('Work | Craféx Creative')
-  const [first, second, third] = clients
+  const [first, second] = clients
   const quotes = publishedReviews()
 
   return (
@@ -52,20 +53,15 @@ export default function Work() {
             </div>
           </article>
 
-          <div className="mt-[clamp(3.5rem,8vw,7rem)] grid gap-x-8 gap-y-14 md:grid-cols-12">
-            <article id={third.slug} className="md:col-span-5">
-              <Picture name={third.image} ratio="4 / 5" />
-              <div className="mt-6">
-                <ClientText client={third} />
-              </div>
-            </article>
-            <article id={second.slug} className="md:col-span-6 md:col-start-7 md:mt-[clamp(4rem,10vw,9rem)]">
-              <Picture name={second.image} ratio="3 / 2" />
-              <div className="mt-6">
-                <ClientText client={second} />
-              </div>
-            </article>
-          </div>
+          <article
+            id={second.slug}
+            className="mt-[clamp(3.5rem,8vw,7rem)] grid items-end gap-x-8 gap-y-6 md:grid-cols-12"
+          >
+            <div className="order-2 md:order-1 md:col-span-4">
+              <ClientText client={second} />
+            </div>
+            <Picture name={second.image} ratio="16 / 10" className="order-1 md:order-2 md:col-span-8" />
+          </article>
         </div>
       </section>
 
@@ -104,6 +100,9 @@ export default function Work() {
                   {event.place}, {event.when}
                 </p>
                 <Story story={event.story} className="mute mt-2 max-w-[34rem]" />
+                <ArrowLink to={`/gallery#${event.album}`} className="mt-6">
+                  See the pictures
+                </ArrowLink>
               </article>
             ))}
           </div>
@@ -118,11 +117,11 @@ export default function Work() {
             </h2>
             <div className="mt-[clamp(2rem,5vw,4rem)] grid gap-x-8 gap-y-12 md:grid-cols-2">
               {quotes.map((review) => (
-                <figure key={review.name}>
+                <figure key={review.role}>
                   <blockquote className="t-lead">{review.quote}</blockquote>
                   <figcaption className="mt-5">
-                    <span className="block font-semibold">{review.name}</span>
-                    <span className="mute block">{review.role}</span>
+                    {review.name && <span className="block font-semibold">{review.name}</span>}
+                    <span className={review.name ? 'mute block' : 'block font-semibold'}>{review.role}</span>
                   </figcaption>
                 </figure>
               ))}

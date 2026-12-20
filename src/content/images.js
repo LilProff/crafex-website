@@ -6,11 +6,12 @@
 const pexels = (id) => `https://www.pexels.com/photo/${id}/`
 
 export const images = {
+  // Real photo from the client (20 December 2026). The home page prints it in the brand purple.
   hero: {
-    src: '/standins/hero.jpg',
-    alt: 'A woman holds up a phone beside a ring light, recording content.',
-    standIn: true,
-    source: pexels(17794190),
+    src: '/photos/hero.jpg',
+    alt: 'A man in a black Craféx Creative T-shirt sits with his arms folded and looks to one side against a studio backdrop.',
+    standIn: false,
+    position: '50% 4%', // keeps the face inside the opening stroke on a wide screen
   },
   // Real photo from the client (8 December 2026).
   usa: {
@@ -18,17 +19,11 @@ export const images = {
     alt: 'Athletes, coaches and organisers of the United Sports of Africa basketball camp in a group photo on an outdoor court.',
     standIn: false,
   },
+  // Real photo from the client (20 December 2026).
   camp: {
-    src: '/standins/camp.jpg',
-    alt: 'A player takes a jump shot on an outdoor basketball court.',
-    standIn: true,
-    source: pexels(2820902),
-  },
-  parcels: {
-    src: '/standins/parcels.jpg',
-    alt: 'Two couriers load cardboard boxes into a delivery van.',
-    standIn: true,
-    source: pexels(6169670),
+    src: '/photos/usa-award.jpg',
+    alt: 'A young camper is handed a certificate and a pair of trainers by two organisers at the United Sports of Africa basketball camp.',
+    standIn: false,
   },
   twoshoes: {
     src: '/standins/neutral.jpg',
@@ -37,11 +32,11 @@ export const images = {
     standIn: true,
     source: pexels(6954103),
   },
+  // Real photo from the client (20 December 2026).
   classroom: {
-    src: '/standins/classroom.jpg',
-    alt: 'A facilitator speaks to a full training room.',
-    standIn: true,
-    source: pexels(31820972),
+    src: '/photos/fgc-training.jpg',
+    alt: 'Students gather around a laptop with a facilitator during a training session at the FGC Skill Acquisition Program.',
+    standIn: false,
   },
   studio: {
     src: '/standins/studio.jpg',

@@ -77,9 +77,16 @@ describe('site content', () => {
     }
   })
 
-  it('publishes no review until the client supplies the words', () => {
-    expect(reviews).toHaveLength(2)
-    expect(publishedReviews()).toEqual([])
+  it('publishes only the review the client sent, signed by role', () => {
+    expect(reviews).toHaveLength(1)
+    expect(publishedReviews()).toHaveLength(1)
+    expect(reviews[0].role).toBe('CEO, United Sports of Africa')
+    expect(JSON.stringify(reviews)).not.toContain('Parcels')
+  })
+
+  it('shows real photos for the camp and the FGC class', () => {
+    expect(images.camp.standIn).toBe(false)
+    expect(images.classroom.standIn).toBe(false)
   })
 
   it('keeps the real contact details and no booking link yet', () => {
@@ -97,16 +104,16 @@ describe('site content', () => {
     }
   })
 
-  it('lists all twenty brands once each', () => {
+  it('lists all nineteen brands once each', () => {
     const names = brands.map((b) => b.name)
-    expect(names).toHaveLength(20)
-    expect(new Set(names).size).toBe(20)
+    expect(names).toHaveLength(19)
+    expect(new Set(names).size).toBe(19)
     for (const name of [
       'Virtual Focus Accountants', 'Finnovo', 'Next Page Tutors', 'The Chef’s Table', 'Fly With Feyi',
       'TADD Events', 'Fundlush', 'GamesHut', 'Zylus Homes & Property', 'Larry Exotic Autos',
       'Regville Associates', 'The Wealth Foundation', 'Iris Express', 'Velanta Solutions',
-      'United Sports of Africa', 'Parcels Nigeria', 'Two Shoes Production',
-      'Graces Cuisine', 'Indomie', 'Pocari Sweat',
+      'United Sports of Africa', 'Two Shoes Production',
+      'Grace’s Cuisine', 'Indomie', 'Pocari Sweat',
     ]) {
       expect(names).toContain(name)
     }
@@ -120,14 +127,14 @@ describe('site content', () => {
       expect(b.ratio).toBeGreaterThan(0)
     }
     const nameOnly = brands.filter((b) => !b.logo)
-    expect(nameOnly.map((b) => b.name)).toEqual(['Fundlush'])
+    expect(nameOnly).toEqual([])
     for (const b of nameOnly) expect(b.ratio).toBe(0)
   })
 
   it('carries the client’s write-ups', () => {
     for (const client of clients) expect(client.story).toHaveLength(2)
     expect(events[0].story).toHaveLength(2)
-    expect(clients[2].name).toBe('Two Shoes Production')
+    expect(clients.map((c) => c.name)).toEqual(['United Sports of Africa', 'Two Shoes Production'])
     const blob = JSON.stringify({ clients, events, brands })
     expect(blob).not.toContain('Productions')
     expect(blob).not.toContain('Parcel Nigeria')

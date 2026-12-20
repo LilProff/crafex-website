@@ -70,15 +70,14 @@ what makes them different, the client answered: "Our approach".
 
 ## Evidence on Hand
 
-- Clients named by the client: United Sports of Africa, Parcels Nigeria, Two Shoes Production.
+- Clients named by the client: United Sports of Africa, Two Shoes Production (Parcels Nigeria was taken off the site at the owner's request on 20 December 2026).
 - Events: FGC Skill Acquisition Program, Lagos, 2026 (facilitated a social media marketing
   class); United Sports of Africa Basketball Camp, Lagos, 2025 and 2026 (taught athletes
   how to use social media to their advantage).
 - Team: Olamide Olamuyiwa (Creative Director), Gabriel Olayinka (Content Strategist),
   Abimbola Praise (Content Creator), Yakub Olanrewaju (Head of Designs).
 - Twenty questions and answers written by the client.
-- Reviewers named but with no words supplied: Olanrewaju Olamuyiwa (CEO, United Sports of
-  Africa), Tolulope Oguntade (CEO, Parcels Nigeria Limited).
+- One review, sent 20 December 2026, signed "CEO, United Sports of Africa" (no personal name shown).
 - Absent, and never to be made up: photos, results numbers, quotes, awards, project details.
 
 ## Product Principles

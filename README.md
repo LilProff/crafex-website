@@ -33,7 +33,8 @@ and `.impeccable/surfaces/src-pages-home-jsx.md`. Lettering is Mona Sans (chosen
 
 `public/share.png` is the picture WhatsApp, Instagram and others show when the site is shared.
 The full address of that picture is written in `index.html`; change
-`https://crafex-website.vercel.app` there to `https://crafexcreative.com` once the site moves.
+the address there if the site ever moves again. It already uses `https://www.crafexcreative.com`
+(the domain was connected on 20 December 2026; the bare `crafexcreative.com` forwards to `www`).
 
 ## Swapping a stand-in picture for a real one
 
@@ -54,7 +55,7 @@ in the grid on the Work page. A brand without a logo shows its name until one ar
    `python -I scripts/make-logo.py "<the picture>" public/logos/<brand-name>.png`
    (needs Python with Pillow). It redraws the logo in the site's dark ink and prints a number.
    Look at the result (open the new file in `public/logos/`). Two options if it looks wrong:
-   - **Light lettering on a dark circle or square** (a badge, like Graces Cuisine or Two Shoes)
+   - **Light lettering on a dark circle or square** (a badge, like Grace’s Cuisine or Two Shoes)
      comes out as a solid blob. Add `--knockout` at the end: the dark shape becomes ink and the
      lettering is cut out of it.
    - **Thin or pale parts missing** (a faint outline): add a smaller fade number at the end,
@@ -88,12 +89,10 @@ When the client has a booking link, paste it into `bookingUrl` in `src/content/s
 
 ## Still waiting on the client
 
-- Real photos and videos, and the logo's original design file
-- A logo for Fundlush
-- The words of the two reviews (Olanrewaju Olamuyiwa, Tolulope Oguntade)
-- A few lines about each team member, and their photos
+- More photos and videos (they have videos; a picture can be cut from them), and the logo's original design file
+- Photos of the team, and a few lines about each member (the client says soon)
 - Facebook page address (LinkedIn and YouTube if they have them)
-- Booking calendar link, opening hours
+- Booking calendar link (the client will make one; until then the phone number is shown), opening hours
 - Who has the login for crafexcreative.com
 
 ## Not built yet (agreed)
