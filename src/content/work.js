@@ -15,17 +15,6 @@ export const clients = [
     image: 'usa',
   },
   {
-    slug: 'parcels-nigeria',
-    name: 'Parcels Nigeria',
-    kind: '',
-    when: '',
-    story: [
-      'While we recognised that it was important for Parcels Nigeria to maintain an active social media profile, our main aim was to produce highly relevant social media content. This was so that the right audience could engage with the brand. We recognised that although awareness can be raised via social media, this does not automatically result in income being generated.',
-      'Therefore, we developed purposeful content to firstly capture the interest of prospective clients, and then to stimulate and promote sales. Our strategic content and audience-orientated communication enabled Parcels Nigeria to successfully progress from merely engaging with its audience via social media, to using social media to support tangible business development.',
-    ],
-    image: 'parcels',
-  },
-  {
     slug: 'two-shoes-production',
     name: 'Two Shoes Production',
     kind: '',
@@ -39,7 +28,8 @@ export const clients = [
 ]
 
 // Every brand Craféx has worked with (owner confirmed 17 on 7 December 2026; Graces Cuisine,
-// Indomie and Pocari Sweat added from the owner's logo files on 8 December 2026).
+// Indomie and Pocari Sweat added from the owner's logo files on 8 December 2026; the client confirmed
+// Indomie and Pocari Sweat, and the spelling "Grace’s Cuisine", on 20 December 2026).
 // `logo` is a file name in public/logos/ ('' until the client sends one, and the name shows instead).
 // `ratio` is the logo's width divided by its height, as printed by scripts/make-logo.py.
 // Names without a logo are spread out so they don't bunch together in the moving row.
@@ -53,10 +43,9 @@ export const brands = [
   { name: 'The Chef’s Table', logo: 'the-chefs-table', ratio: 1.41 },
   { name: 'United Sports of Africa', logo: 'united-sports-of-africa', ratio: 1.46 },
   { name: 'TADD Events', logo: 'tadd-events', ratio: 2.0 },
-  { name: 'Graces Cuisine', logo: 'graces-cuisine', ratio: 1.0 },
+  { name: 'Grace’s Cuisine', logo: 'graces-cuisine', ratio: 1.0 },
   { name: 'Zylus Homes & Property', logo: 'zylus-homes-property', ratio: 0.95 },
-  { name: 'Fundlush', logo: '', ratio: 0 },
-  { name: 'Parcels Nigeria', logo: 'parcels-nigeria', ratio: 1.11 },
+  { name: 'Fundlush', logo: 'fundlush', ratio: 0.96 },
   { name: 'Larry Exotic Autos', logo: 'larry-exotic-autos', ratio: 2.66 },
   { name: 'GamesHut', logo: 'gameshut', ratio: 1.55 },
   { name: 'The Wealth Foundation', logo: 'the-wealth-foundation', ratio: 3.01 },
@@ -69,6 +58,7 @@ export const brands = [
 export const events = [
   {
     name: 'FGC Skill Acquisition Program',
+    album: 'fgc',
     when: '2026',
     place: 'Lagos',
     story: [
@@ -79,6 +69,7 @@ export const events = [
   },
   {
     name: 'United Sports of Africa Basketball Camp',
+    album: 'basketball-camp',
     when: '2025 and 2026',
     place: 'Lagos',
     story: ['We taught athletes how to use social media to their advantage.'],
@@ -86,10 +77,17 @@ export const events = [
   },
 ]
 
-// A review appears on the site only once its quote is filled in.
+// A review appears on the site only once its quote is filled in. The client sent this quote on
+// 20 December 2026, signed only "CEO, United Sports of Africa", so no name is shown with it.
+// Parcels Nigeria's review was removed at the client's request, and on 20 December 2026 the owner
+// had Parcels Nigeria taken off the site altogether (case study, picture and logo).
 export const reviews = [
-  { name: 'Olanrewaju Olamuyiwa', role: 'CEO, United Sports of Africa', quote: '' },
-  { name: 'Tolulope Oguntade', role: 'CEO, Parcels Nigeria Limited', quote: '' },
+  {
+    name: '',
+    role: 'CEO, United Sports of Africa',
+    quote:
+      'Working with the Craféx Creative team has been a seamless experience. Their creativity, professionalism and commitment to delivering quality stand out. They understand how to bring ideas to life and communicate a brand’s vision effectively. I’d gladly recommend them to any organisation looking to elevate its digital presence.',
+  },
 ]
 
 export const publishedReviews = () => reviews.filter((r) => r.quote.trim().length > 0)

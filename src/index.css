@@ -1249,3 +1249,154 @@
     padding: 1rem 0.75rem;
   }
 }
+
+/* ---------- gallery page and photo viewer ---------- */
+.gallery-grid {
+  columns: 1;
+  column-gap: 1rem;
+}
+@media (min-width: 560px) {
+  .gallery-grid {
+    columns: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery-grid {
+    columns: 3;
+    column-gap: 1.5rem;
+  }
+}
+.gallery-grid > li {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+@media (min-width: 1024px) {
+  .gallery-grid > li {
+    margin-bottom: 1.5rem;
+  }
+}
+.gallery-tile {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--lilac);
+  cursor: zoom-in;
+}
+.gallery-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gallery-tile:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-tile img {
+    transition: transform 0.7s var(--ease-out);
+  }
+  .gallery-tile:hover img {
+    transform: scale(1.04);
+  }
+}
+
+dialog.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(18 10 28 / 0.96);
+  color: #fff;
+}
+dialog.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+dialog.lightbox::backdrop {
+  background: transparent;
+}
+.lightbox-figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: min(92vw, 1400px);
+  max-height: 100dvh;
+  padding: 3.75rem 0 5.25rem;
+}
+.lightbox-figure img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 10rem);
+  object-fit: contain;
+}
+.lightbox-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  font-size: 0.9rem;
+  color: rgb(255 255 255 / 0.8);
+}
+.lightbox-count {
+  flex: none;
+  font-weight: 600;
+  color: #fff;
+}
+.lightbox-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+.lightbox-btn:hover {
+  background: rgb(255 255 255 / 0.26);
+}
+.lightbox-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.lightbox-btn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+.lightbox-prev,
+.lightbox-next {
+  bottom: 1rem;
+}
+.lightbox-prev {
+  left: 1rem;
+}
+.lightbox-next {
+  right: 1rem;
+}
+@media (min-width: 900px) {
+  .lightbox-prev,
+  .lightbox-next {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .lightbox-figure {
+    padding-bottom: 4rem;
+  }
+}
