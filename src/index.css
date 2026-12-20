@@ -1400,3 +1400,64 @@ dialog.lightbox::backdrop {
     padding-bottom: 4rem;
   }
 }
+
+/* ---------- blog ---------- */
+.post-cover {
+  display: grid;
+  align-content: end;
+  aspect-ratio: 16 / 10;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  transition: filter 0.4s var(--ease-out);
+}
+.cover-purple {
+  background: var(--purple);
+  color: var(--paper);
+}
+.cover-sun {
+  background: var(--sun);
+  color: var(--ink);
+}
+.cover-lilac {
+  background: var(--lilac);
+  color: var(--ink);
+}
+.post-card:hover .post-cover {
+  filter: brightness(1.06);
+}
+.post-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 2px;
+  transition: background-size 0.5s var(--ease-out);
+}
+.post-link:hover,
+.post-link:focus-visible {
+  background-size: 100% 2px;
+}
+.sample-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.post-list {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.post-list li::marker {
+  color: var(--purple);
+}
+.post-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 1.25rem 0;
+}
+.post-row:hover span:first-child,
+.post-row:focus-visible span:first-child {
+  color: var(--purple);
+}

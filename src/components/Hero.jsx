@@ -98,12 +98,16 @@ function Headline({ as: Tag = 'h1', decorative = false, className = '', innerRef
 function PurplePrint({ photo }) {
   return (
     <>
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.15]"
-        style={{ objectPosition: photo.position || '50% 28%' }}
-      />
+      <picture>
+        {/* Landscape screens get the widened copy, so the whole person shows, not just the head. */}
+        {photo.wide && <source media="(min-aspect-ratio: 1/1)" srcSet={photo.wide} />}
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          className="absolute inset-0 h-full w-full object-cover grayscale contrast-[1.15]"
+          style={{ objectPosition: photo.position || '50% 28%' }}
+        />
+      </picture>
       <div className="absolute inset-0 bg-purple mix-blend-multiply" />
     </>
   )

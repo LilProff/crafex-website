@@ -87,6 +87,19 @@ The key is not a password, but still keep it out of this folder and out of chat.
 When the client has a booking link, paste it into `bookingUrl` in `src/content/site.js`. A
 "Book a free first chat" link then appears on the Contact page.
 
+## The blog
+
+Posts live in `src/content/posts.js` (the shape at the top of that file explains each field). The
+three posts there are **sample posts**, marked "Sample post" on the page. Delete them, or set
+`sample` to `false` after rewriting them, when the team writes real ones. The blog is built so
+that moving it into Sanity later means replacing that one file with a fetch.
+
+## The Gallery
+
+Photos live in `src/content/gallery.js`. Prepare each new picture with
+`python -I scripts/make-photo.py "<picture>" <album-folder> <short-name>`, then add a line with
+the size it prints and a true description.
+
 ## Still waiting on the client
 
 - More photos and videos (they have videos; a picture can be cut from them), and the logo's original design file

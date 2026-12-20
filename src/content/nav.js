@@ -4,6 +4,7 @@ import { site } from './site.js'
 import { services } from './services.js'
 import { clients } from './work.js'
 import { albums } from './gallery.js'
+import { posts } from './posts.js'
 
 export const navGroups = [
   {
@@ -26,6 +27,15 @@ export const navGroups = [
     cta: 'See every picture',
     layout: 'thumbs',
     items: albums.map((album) => ({ to: `/gallery#${album.slug}`, title: album.title, image: album.cover })),
+  },
+  {
+    key: 'blog',
+    to: '/blog',
+    label: 'Blog',
+    intro: 'Short, practical notes on social media strategy and content.',
+    cta: 'Read the blog',
+    layout: 'list',
+    items: posts.map((post) => ({ to: `/blog/${post.slug}`, title: post.title, line: post.tag })),
   },
   {
     key: 'services',

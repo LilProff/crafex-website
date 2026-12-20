@@ -11,7 +11,10 @@ export const images = {
     src: '/photos/hero.jpg',
     alt: 'A man in a black Craféx Creative T-shirt sits with his arms folded and looks to one side against a studio backdrop.',
     standIn: false,
-    position: '50% 4%', // keeps the face inside the opening stroke on a wide screen
+    // On wide screens the page shows `wide`: the same photo with the plain studio backdrop
+    // extended left and right, so the whole person is visible when the opening fills the screen.
+    wide: '/photos/hero-wide.jpg',
+    position: '50% 20%',
   },
   // Real photo from the client (8 December 2026).
   usa: {
