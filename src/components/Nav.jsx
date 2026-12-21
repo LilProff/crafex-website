@@ -48,6 +48,7 @@ function PanelThumb({ item, index, onNavigate }) {
       <ItemLink item={item} className="mega-thumb" style={{ '--i': index }} onNavigate={onNavigate}>
         <span className="mega-thumb-pic cut">
           {img && <img src={img.src} alt="" loading="lazy" />}
+          {!img && item.logo && <img className="mega-thumb-logo" src={`/logos/${item.logo}.png`} alt="" loading="lazy" />}
           {img?.standIn && <span className="mega-thumb-tint" />}
         </span>
         <span className="mega-thumb-title">

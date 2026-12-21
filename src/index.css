@@ -1461,3 +1461,23 @@ dialog.lightbox::backdrop {
 .post-row:focus-visible span:first-child {
   color: var(--purple);
 }
+
+/* ---------- a brand shown by its logo, when there is no photo of the work ---------- */
+.logo-panel {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--lilac);
+}
+.logo-panel img {
+  width: auto;
+  height: 46%;
+  max-width: 70%;
+  object-fit: contain;
+}
+.mega-thumb-pic img.mega-thumb-logo {
+  object-fit: contain;
+  padding: 22%;
+  filter: none;
+  background: var(--lilac);
+}

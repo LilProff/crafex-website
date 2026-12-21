@@ -15,7 +15,7 @@ export const navGroups = [
     cta: 'See all our work',
     layout: 'thumbs',
     items: [
-      ...clients.map((client) => ({ to: `/work#${client.slug}`, title: client.name, image: client.image })),
+      ...clients.map((client) => ({ to: `/work#${client.slug}`, title: client.name, image: client.image, logo: client.logo })),
       { to: '/work#classroom', title: 'In the classroom', image: 'classroom' },
     ],
   },

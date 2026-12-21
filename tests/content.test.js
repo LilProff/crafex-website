@@ -53,17 +53,14 @@ describe('site content', () => {
     expect(steps.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6])
   })
 
-  it('marks every stock picture as a stand-in, and every picture has a description', () => {
+  it('uses only the client’s own pictures, so no "Stand-in photo" tag can show', () => {
     const entries = Object.values(images)
     expect(entries.length).toBeGreaterThan(0)
     for (const img of entries) {
       expect(img.alt.length).toBeGreaterThan(10)
-      if (img.src.startsWith('/standins/')) expect(img.standIn).toBe(true)
-      else {
-        expect(img.src.startsWith('/photos/')).toBe(true)
-        expect(img.standIn).toBe(false)
-        expect(existsSync(new URL(`../public${img.src}`, import.meta.url))).toBe(true)
-      }
+      expect(img.src.startsWith('/standins/')).toBe(false)
+      expect(img.standIn).toBe(false)
+      expect(existsSync(new URL(`../public${img.src}`, import.meta.url))).toBe(true)
     }
   })
 
@@ -73,7 +70,8 @@ describe('site content', () => {
 
   it('every client and event picture key exists', () => {
     for (const item of [...clients, ...events]) {
-      expect(images[item.image]).toBeDefined()
+      if (item.image) expect(images[item.image]).toBeDefined()
+      else expect(existsSync(new URL(`../public/logos/${item.logo}.png`, import.meta.url))).toBe(true)
     }
   })
 

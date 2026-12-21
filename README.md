@@ -22,7 +22,7 @@ Other commands: `npm test` runs the checks, `npm run build` makes the files that
 | Team | `src/content/team.js` |
 | The six steps | `src/content/process.js` |
 | Questions and answers | `src/content/faqs.js` |
-| Pictures | `src/content/images.js` and `public/standins/` |
+| Pictures | `src/content/images.js` and `public/photos/` |
 | Colours, lettering, the look | `src/index.css` and `tailwind.config.js` |
 
 Design decisions are written down in `docs/superpowers/specs/2026-12-02-crafex-redesign-design.md`
@@ -36,14 +36,17 @@ The full address of that picture is written in `index.html`; change
 the address there if the site ever moves again. It already uses `https://www.crafexcreative.com`
 (the domain was connected on 20 December 2026; the bare `crafexcreative.com` forwards to `www`).
 
-## Swapping a stand-in picture for a real one
+## Adding or changing a picture
+
+Every picture on the site is the client's own. No stock photos and no "Stand-in photo" tags are
+in use (a check in `tests/content.test.js` keeps it that way).
 
 1. Put the real photo in `public/photos/`.
-2. In `src/content/images.js`, change that entry's `src` to the new file, write a true `alt`
-   description, and set `standIn` to `false`.
+2. In `src/content/images.js`, add or change an entry: the file in `src`, and a true `alt`
+   description. Leave `standIn` as `false`.
 
-The yellow "Stand-in photo" tag disappears by itself. The opening picture on the home page is
-printed in purple on purpose; a real photo there gets the same treatment.
+A brand with no photo of its work shows its logo instead (see Two Shoes Production in
+`src/content/work.js`). The opening picture on the home page is printed in purple on purpose.
 
 ## Adding a client logo
 
