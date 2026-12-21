@@ -42,7 +42,7 @@ export default function Services() {
 
       <section className="on-purple band" aria-labelledby="ways">
         <div className="wrap grid gap-x-8 gap-y-12 md:grid-cols-12">
-          <Picture name="shoot" ratio="4 / 5" position="center 20%" className="md:col-span-4" />
+          <Picture name="services" ratio="4 / 5" position="center 30%" className="md:col-span-4" />
           <div className="md:col-span-7 md:col-start-6">
             <h2 id="ways" className="display t-xl">
               Two ways to work with us

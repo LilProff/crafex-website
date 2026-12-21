@@ -23,7 +23,8 @@ export const clients = [
       'Every great film includes a story and how this is told can be key. Throughout the project, we produced interesting content for Two Shoes Production which reflected the film and enabled the brand to further tell its story to its target market.',
       'We analysed the creative nature of the project, and then developed content to successfully tell the brand’s vision. It was essential that this content was both interesting and allowed for a connection with the target audience.',
     ],
-    image: 'twoshoes',
+    // No picture of this work yet, so the page shows the brand's logo (not a stock photo).
+    logo: 'two-shoes-production',
   },
 ]
 

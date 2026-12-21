@@ -22,7 +22,7 @@ export default function About() {
 
       <section className="pb-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="started">
         <div className="wrap grid gap-x-8 gap-y-10 md:grid-cols-12">
-          <Picture name="studio" ratio="4 / 5" eager className="md:col-span-5" />
+          <Picture name="about" ratio="4 / 5" position="center 25%" eager className="md:col-span-5" />
           <div className="self-end md:col-span-6 md:col-start-7">
             <h2 id="started" className="display t-xl">
               How it started

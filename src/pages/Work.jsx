@@ -60,7 +60,13 @@ export default function Work() {
             <div className="order-2 md:order-1 md:col-span-4">
               <ClientText client={second} />
             </div>
-            <Picture name={second.image} ratio="16 / 10" className="order-1 md:order-2 md:col-span-8" />
+            {second.image ? (
+              <Picture name={second.image} ratio="16 / 10" className="order-1 md:order-2 md:col-span-8" />
+            ) : (
+              <div className="logo-panel cut order-1 md:order-2 md:col-span-8">
+                <img src={`/logos/${second.logo}.png`} alt={`${second.name} logo`} />
+              </div>
+            )}
           </article>
         </div>
       </section>
