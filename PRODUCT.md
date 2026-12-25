@@ -24,7 +24,7 @@ whether Craféx can be trusted with their social media, and how to start.
 
 ## Product Purpose
 
-Craféx Creative is a creative and digital media agency, started in 2023 by Mide in Lagos.
+Craféx Creative is a creative and digital media agency, run by Mide in Lagos.
 It helps brands and businesses gain visibility and sales through effective social media
 marketing. The website's job is to turn a curious visitor into an enquiry: a form
 submission, a WhatsApp message, or a booked free first chat.

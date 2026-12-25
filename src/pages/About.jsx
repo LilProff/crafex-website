@@ -20,12 +20,12 @@ export default function About() {
     <>
       <PageHead title="About" lead={site.description} tone="lilac" />
 
-      <section className="pb-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="started">
+      <section className="pb-[clamp(4.5rem,10vw,9rem)]" aria-labelledby="story">
         <div className="wrap grid gap-x-8 gap-y-10 md:grid-cols-12">
           <Picture name="about" ratio="4 / 5" position="center 25%" eager className="md:col-span-5" />
           <div className="self-end md:col-span-6 md:col-start-7">
-            <h2 id="started" className="display t-xl">
-              How it started
+            <h2 id="story" className="display t-xl">
+              Our story
             </h2>
             <p className="t-lead measure mt-8">{opening}</p>
             {rest.map((paragraph) => (

@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { site } from '../src/content/site.js'
 import { services, platforms, engagements } from '../src/content/services.js'
@@ -92,7 +92,17 @@ describe('site content', () => {
     expect(site.phoneDisplay).toBe('+234 903 852 0854')
     expect(site.email).toBe('crafexcreative@gmail.com')
     expect(site.bookingUrl).toBe('')
-    expect(site.founded).toBe(2023)
+  })
+
+  it('never says when Craféx started (owner, 25 December 2026)', () => {
+    const files = ['../index.html']
+    for (const dir of ['content', 'pages', 'components']) {
+      for (const f of readdirSync(new URL(`../src/${dir}/`, import.meta.url))) files.push(`../src/${dir}/${f}`)
+    }
+    for (const f of files) {
+      const text = readFileSync(new URL(f, import.meta.url), 'utf8')
+      expect(text, f).not.toMatch(/\b2023\b|\bsince 20|how it started|\bstarted in\b|\bfounded\b|began in/i)
+    }
   })
 
   it('holds nothing left over from the old invented site', () => {

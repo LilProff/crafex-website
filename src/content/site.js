@@ -9,7 +9,6 @@ export const site = {
   what: 'We help brands and businesses gain visibility and sales through effective social media marketing.',
   description:
     'Craféx Creative is a creative and digital media agency helping businesses build stronger brands, connect with their audiences, and achieve measurable growth through strategic digital marketing and creative storytelling.',
-  founded: 2023,
   founder: 'Mide',
   base: 'Lagos',
   address: 'Ikeja, Lagos, Nigeria',
@@ -30,10 +29,10 @@ export const site = {
   ],
 
   statement:
-    'Craféx began in 2023 with one gap in view: businesses posting low-quality content, with no social media strategy behind it.',
+    'Craféx exists to close one gap: businesses posting low-quality content, with no social media strategy behind it.',
 
   story: [
-    'Mide started Craféx in 2023. All around were good businesses posting low-quality content, with no social media strategy behind any of it.',
+    'Mide kept seeing the same thing: good businesses posting low-quality content, with no social media strategy behind any of it.',
     'Craféx was set up to fill that gap. We make content that is worth a second look, and we plan where it goes, who it is for and what it should do for the business.',
     'We work from Ikeja, Lagos, with clients in Lagos and around the world.',
   ],
