@@ -82,7 +82,7 @@ initials tiles, never stock faces.
   Social Media Management, Content Creation and Production, Digital Marketing and
   Strategy, Creative Campaigns, Brand Storytelling, Social Media Strategy), monthly or
   one-off, platforms, pricing by quote.
-- **About:** Mide's story (2023), "Quality & Precision", team of four, Lagos to worldwide.
+- **About:** Mide's story, "Quality & Precision", team of four, Lagos to worldwide.
 - **Contact:** enquiry form (name, business, service, budget, deadline, message),
   WhatsApp button, email, booking terms (free first chat, reply within 24 hours, 70%
   deposit, bank transfer, 2 rounds of changes), and the client's 20 questions and answers.

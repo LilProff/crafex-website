@@ -40,7 +40,7 @@ export default function Work() {
     <>
       <PageHead
         title="Work"
-        lead="The brands we have worked with since 2023, and the classes we have taught."
+        lead="The brands we have worked with, and the classes we have taught."
         tone="purple"
       />
 

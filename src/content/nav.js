@@ -11,7 +11,7 @@ export const navGroups = [
     key: 'work',
     to: '/work',
     label: 'Work',
-    intro: 'The brands we have worked with since 2023, and the classes we have taught.',
+    intro: 'The brands we have worked with, and the classes we have taught.',
     cta: 'See all our work',
     layout: 'thumbs',
     items: [
@@ -50,11 +50,11 @@ export const navGroups = [
     key: 'about',
     to: '/about',
     label: 'About',
-    intro: `Started in ${site.base} in ${site.founded} by ${site.founder}.`,
+    intro: 'Why Craféx exists, and the people behind it.',
     cta: 'Read our story',
     layout: 'list',
     items: [
-      { to: '/about#started', title: 'How it started', line: 'Why Craféx exists.' },
+      { to: '/about#story', title: 'Our story', line: 'The gap we set out to fill.' },
       { to: '/about#beliefs', title: 'What we never compromise on', line: 'Quality and precision.' },
       { to: '/about#team', title: 'The team', line: 'The four people behind Craféx.' },
       { to: '/about#where', title: 'Where we work', line: 'Ikeja, Lagos, with clients near and far.' },
